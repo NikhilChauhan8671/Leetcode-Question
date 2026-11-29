@@ -1,0 +1,38 @@
+class Solution {
+public:
+    bool possible(vector<int>&bloomDay,int m,int k,int day){
+        int count=0;
+         int no_of=0;
+        for(int i=0;i<bloomDay.size();i++){
+        if(bloomDay[i]<=day){
+            count++;}
+        else{
+            no_of+=count/k;
+            count=0;}}
+        no_of+=count/k;
+        if(no_of>=m){
+            return true; }
+        else{ return false;}
+    }
+    int minDays(vector<int>& bloomDay, int m, int k) {
+        if((long long)m*k>bloomDay.size()){return -1;}
+        int minn=INT_MAX;
+        int maxx=INT_MIN;
+        
+        for(int i=0;i<bloomDay.size();i++){
+             minn=min(minn,bloomDay[i]);
+             maxx=max(maxx,bloomDay[i]);
+        }
+        int ans=-1;
+        int low=minn;
+        int high=maxx;
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(possible(bloomDay,m,k,mid)){
+                ans=mid;
+                high=mid-1;
+            }
+            else{low=mid+1;}
+        }return ans;
+    }
+};
